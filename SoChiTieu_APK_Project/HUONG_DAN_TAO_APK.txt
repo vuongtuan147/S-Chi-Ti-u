@@ -1,0 +1,24 @@
+TẠO FILE .APK "SỔ CHI TIÊU" (miễn phí, không cần cài Android Studio)
+
+Đây là dự án Android hoàn chỉnh (vỏ WebView chạy hoàn toàn offline, dữ liệu lưu trên máy).
+Tôi chưa build được APK trong môi trường của Claude vì thiếu Android SDK và bị chặn tải.
+Cách dưới đây dùng máy chủ miễn phí của GitHub để build thay bạn (khoảng 5 phút).
+
+CÁCH 1 - GitHub Actions (khuyên dùng)
+1. Tạo tài khoản tại github.com (miễn phí) -> New repository -> đặt tên SoChiTieu -> Create.
+2. Giải nén tệp zip này, vào repository chọn "uploading an existing file",
+   kéo thả TOÀN BỘ nội dung thư mục (kể cả thư mục .github) -> Commit changes.
+   Lưu ý: thư mục ẩn .github phải được tải lên.
+3. Vào tab Actions -> "Build APK" -> Run workflow (hoặc tự chạy sau khi commit).
+4. Khi chạy xong (dấu tích xanh) -> bấm vào lần chạy -> mục Artifacts -> tải "SoChiTieu-apk".
+5. Giải nén được app-debug.apk -> chuyển sang điện thoại -> mở file -> cho phép
+   "Cài đặt từ nguồn không xác định" -> Cài đặt.
+
+CÁCH 2 - Android Studio (trên máy tính)
+Mở thư mục này bằng Android Studio -> Build > Build APK(s) -> lấy file trong app/build/outputs/apk/debug/.
+
+LƯU Ý
+- APK là bản debug (ký bằng khóa debug), dùng cài cá nhân được; không đưa lên Google Play.
+- Dữ liệu nằm trong app. Gỡ app là mất dữ liệu, hãy dùng Thêm > Sao lưu thường xuyên.
+- Xuất JSON/CSV sẽ lưu vào thư mục Tải xuống của điện thoại.
+- Chưa thử trên máy Android thật; nếu lỗi hãy gửi lại thông báo lỗi cho tôi.
